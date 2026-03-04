@@ -1,0 +1,149 @@
+---
+title: 'Get Job Status'
+api: 'GET /api/jobs/:id'
+---
+
+Polls the status of an asynchronous background job (e.g. AI preview via Bedrock). Returns the job record including status and result payload.
+
+## Authentication
+
+Requires JWT Bearer token (Cognito). Jobs are scoped to the requesting user — you cannot access other users' jobs.
+
+## Path Parameters
+
+<ParamField path="id" type="string" required>
+  Job UUID returned from the job-creating endpoint (e.g. POST /api/admin/prompts/preview)
+  
+  **Format:** UUID
+  
+  **Example:** `550e8400-e29b-41d4-a716-446655440000`
+</ParamField>
+
+## Response
+
+<ResponseField name="id" type="string">
+  Job UUID
+</ResponseField>
+
+<ResponseField name="type" type="string">
+  Job type enum value
+  
+  **Values:** `AI_PREVIEW`, `PARSE_DOCUMENT`, `GAP_DETECTION`, `RISK_ANALYSIS`, `REPORT_GENERATION`
+</ResponseField>
+
+<ResponseField name="status" type="string">
+  Current job status
+  
+  **Values:** `PENDING`, `PROCESSING`, `COMPLETED`, `FAILED`
+  
+  **Poll every 3 seconds** until status is `COMPLETED` or `FAILED`
+</ResponseField>
+
+<ResponseField name="result" type="object" nullable>
+  Output from the worker Lambda when status is `COMPLETED`. Structure varies by job type.
+  
+  For `AI_PREVIEW` jobs:
+  - `output` (string): The AI-generated preview text
+</ResponseField>
+
+<ResponseField name="error" type="string" nullable>
+  Error message if status is `FAILED`
+</ResponseField>
+
+<ResponseField name="attempts" type="number">
+  Number of processing attempts (max 3 retries)
+</ResponseField>
+
+<ResponseField name="createdAt" type="string">
+  ISO 8601 timestamp when the job was created
+</ResponseField>
+
+<ResponseField name="startedAt" type="string" nullable>
+  ISO 8601 timestamp when processing started
+</ResponseField>
+
+<ResponseField name="completedAt" type="string" nullable>
+  ISO 8601 timestamp when the job completed or failed
+</ResponseField>
+
+<ResponseField name="updatedAt" type="string">
+  ISO 8601 timestamp of last status update
+</ResponseField>
+
+## Example Request
+
+```bash
+curl -X GET https://api.example.com/api/jobs/550e8400-e29b-41d4-a716-446655440000 \
+  -H "Authorization: Bearer YOUR_JWT_TOKEN"
+```
+
+## Example Response (Completed)
+
+```json
+{
+  "id": "550e8400-e29b-41d4-a716-446655440000",
+  "type": "AI_PREVIEW",
+  "status": "COMPLETED",
+  "result": {
+    "output": "The main market risks identified are price volatility, lack of market access, and limited contract farming opportunities. Recommendations include establishing farmer cooperatives, diversifying market channels, and implementing price risk management strategies."
+  },
+  "error": null,
+  "attempts": 1,
+  "createdAt": "2026-03-04T12:00:00.000Z",
+  "startedAt": "2026-03-04T12:00:01.000Z",
+  "completedAt": "2026-03-04T12:00:05.000Z",
+  "updatedAt": "2026-03-04T12:00:05.000Z"
+}
+```
+
+## Example Response (Processing)
+
+```json
+{
+  "id": "550e8400-e29b-41d4-a716-446655440000",
+  "type": "AI_PREVIEW",
+  "status": "PROCESSING",
+  "result": null,
+  "error": null,
+  "attempts": 1,
+  "createdAt": "2026-03-04T12:00:00.000Z",
+  "startedAt": "2026-03-04T12:00:01.000Z",
+  "completedAt": null,
+  "updatedAt": "2026-03-04T12:00:02.000Z"
+}
+```
+
+## Example Response (Failed)
+
+```json
+{
+  "id": "550e8400-e29b-41d4-a716-446655440000",
+  "type": "AI_PREVIEW",
+  "status": "FAILED",
+  "result": null,
+  "error": "Bedrock API error: ThrottlingException - Rate exceeded",
+  "attempts": 3,
+  "createdAt": "2026-03-04T12:00:00.000Z",
+  "startedAt": "2026-03-04T12:00:01.000Z",
+  "completedAt": "2026-03-04T12:00:15.000Z",
+  "updatedAt": "2026-03-04T12:00:15.000Z"
+}
+```
+
+## Error Responses
+
+<ResponseField name="400" type="error">
+  Invalid UUID format
+</ResponseField>
+
+<ResponseField name="401" type="error">
+  Missing or invalid Bearer token
+</ResponseField>
+
+<ResponseField name="404" type="error">
+  Job not found or does not belong to the requesting user
+</ResponseField>
+
+## Source Code
+
+Implementation: `packages/api/src/jobs/jobs.controller.ts:19`

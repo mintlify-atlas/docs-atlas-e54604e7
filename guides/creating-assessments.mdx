@@ -1,0 +1,300 @@
+---
+title: Creating Risk Assessments
+description: Complete guide to creating new risk assessments, uploading business plans, and tracking analysis progress
+---
+
+# Creating Risk Assessments
+
+This guide walks you through the complete process of creating and managing risk assessments in the CGIAR Risk Intelligence Tool.
+
+## Overview
+
+The platform supports multiple ways to input data for risk assessments:
+
+- **Upload Business Plan** (Available now) - Automatically extract risk data from PDF documents
+- **Guided Interview** (Coming soon) - Interactive AI chatbot that collects data through Q&A
+- **Manual Entry** (Coming soon) - Direct input into comprehensive risk assessment forms
+
+## Starting a New Assessment
+
+<Steps>
+
+### Navigate to Dashboard
+
+From your dashboard, click the **"New Assessment"** button in the top-right corner. This opens the assessment creation wizard.
+
+<Screenshot>
+**Dashboard Overview**
+Show: Main dashboard with "New Assessment" button highlighted, assessment table showing existing drafts and completed assessments with their status indicators.
+</Screenshot>
+
+### Enter Basic Information
+
+Provide the following details:
+
+- **Assessment Name**: A descriptive name for tracking (e.g., "Kenya Dairy Farm 2026 Q1")
+- **Company/Business Name**: The entity being assessed (e.g., "Sunrise Agro Ltd.")
+- **Company Type**: Select from options including:
+  - Startup
+  - SME
+  - Large Enterprise
+  - NGO / Non-Profit
+  - Cooperative
+  - Government Agency
+  - Other
+- **Country**: Currently locked to Kenya for the MVP
+
+<Note>
+**Auto-save as Draft**: If you close the modal after entering basic information, the system automatically saves your work as a draft. You can resume drafts from the dashboard at any time.
+</Note>
+
+<Screenshot>
+**Assessment Setup Form**
+Show: Modal dialog with all four input fields filled out, highlighting the "Next" button.
+</Screenshot>
+
+### Select Intake Mode
+
+Choose how you want to provide information for the risk assessment:
+
+#### Upload Business Plan (Available)
+
+Best for organizations with existing business plans or project proposals in PDF format.
+
+**Supported formats**: PDF only (up to 25 MB)
+
+**What it does**:
+- Automatically extracts financial data
+- Identifies risk factors across 7 categories
+- Analyzes business operations and market conditions
+- Generates comprehensive risk scores
+
+#### Guided Interview (Coming Soon)
+
+Interactive AI assistant that guides you through data collection with:
+- Structured question & answer flow
+- Real-time validation
+- Auto-save progress
+
+#### Manual Entry (Coming Soon)
+
+Direct form input with:
+- Full control over all fields
+- Bulk data entry capability
+- Offline capable
+
+<Screenshot>
+**Intake Mode Selection**
+Show: Three-column card layout with Upload (clickable), Interview (grayed out with "Coming Soon"), and Manual Entry (grayed out with "Coming Soon").
+</Screenshot>
+
+</Steps>
+
+## Uploading Business Plans
+
+Once you select "Upload Business Plan", you'll be redirected to the upload interface.
+
+<Steps>
+
+### Upload Your PDF
+
+You can upload files in two ways:
+
+1. **Drag & Drop**: Drag your PDF file directly into the green dropzone
+2. **Browse**: Click "Browse Files" to select a file from your computer
+
+**Requirements**:
+- File format: PDF only
+- Maximum size: 25 MB
+- Content: Business plans, project proposals, financial reports
+
+<Screenshot>
+**Upload Dropzone**
+Show: Large dropzone area with cloud icon, "Drag & drop your PDF here" text, file size limits, and green "Browse Files" button.
+</Screenshot>
+
+### Monitor Upload Progress
+
+Once you select a file, you'll see:
+- File name and size
+- Real-time upload progress bar (0-100%)
+- "Upload complete" confirmation when finished
+
+<Screenshot>
+**File Upload Progress**
+Show: File preview card with PDF icon, filename "Business_Plan_2026.pdf", progress bar at 73%, and upload percentage displayed.
+</Screenshot>
+
+### Trigger AI Analysis
+
+After upload completes:
+
+1. Click **"Start Analysis"** to begin AI processing
+2. The system creates a parsing job and updates the assessment status to **ANALYZING**
+3. You'll be redirected to the assessment details page
+
+<Warning>
+**Processing Time**: AI analysis typically takes 3-8 minutes depending on document length and complexity. You can safely navigate away - the analysis continues in the background.
+</Warning>
+
+</Steps>
+
+## Tracking Assessment Progress
+
+### Assessment Statuses
+
+Assessments move through several status stages:
+
+| Status | Description | What You Can Do |
+|--------|-------------|----------------|
+| **DRAFT** | Created but not yet submitted for analysis | Edit details, add files, or delete |
+| **ANALYZING** | AI is processing your document | Monitor progress, view preliminary results |
+| **ACTION_REQUIRED** | Analysis needs your input to continue | Review flagged items, provide clarification |
+| **COMPLETE** | Full risk analysis and report ready | View scores, download reports, add comments |
+
+### Progress Indicators
+
+On the dashboard and assessment detail pages, you'll see:
+
+- **Progress bar**: Visual 0-100% completion indicator
+- **Status badge**: Color-coded current status
+- **Last updated**: Timestamp of most recent activity
+- **Version number**: Tracks changes and updates
+
+<Screenshot>
+**Assessment Status Dashboard**
+Show: Assessment table with multiple entries showing different statuses (DRAFT, ANALYZING, COMPLETE) with their progress bars, dates, and action buttons.
+</Screenshot>
+
+## Managing Drafts
+
+### Resuming a Draft
+
+1. From the dashboard, locate drafts marked with **DRAFT** status
+2. Click the draft row or "Resume" button
+3. The creation wizard reopens with your saved information
+4. Continue from where you left off
+
+### Editing Assessment Details
+
+For active assessments (not yet complete):
+
+1. Navigate to the assessment detail page
+2. Click **"Edit Details"** in the header
+3. Update name, company information, or company type
+4. Click **"Save Changes"**
+
+<Note>
+**Version Control**: The system automatically increments the version number with each update to maintain a full audit trail.
+</Note>
+
+### Deleting Assessments
+
+To remove an assessment:
+
+1. Click the **trash icon** (🗑️) next to the assessment
+2. Confirm deletion in the dialog
+3. The assessment and all associated data are permanently removed
+
+<Warning>
+**Permanent Action**: Deletion cannot be undone. Make sure you've exported any reports or data you need before deleting.
+</Warning>
+
+## Adding Comments and Notes
+
+You can add comments to assessments at any stage:
+
+1. Navigate to the assessment detail page
+2. Scroll to the **Comments** section
+3. Type your note or observation
+4. Click **"Add Comment"**
+
+Comments include:
+- User email (who created it)
+- Timestamp
+- Full comment content
+
+Use comments to:
+- Document decisions or assumptions
+- Flag items for team review
+- Track changes or updates
+- Add context for future reference
+
+<Screenshot>
+**Comments Section**
+Show: Comment thread with 2-3 comments showing user avatars, timestamps, and comment content, plus an "Add Comment" input box at the bottom.
+</Screenshot>
+
+## Dashboard Statistics
+
+Your dashboard displays real-time statistics:
+
+- **Total Assessments**: All assessments you've created
+- **Active**: Currently being analyzed (ANALYZING status)
+- **Drafts**: Saved but not yet submitted
+- **Completed**: Finished assessments with full reports
+
+Use these metrics to track your workload and prioritize reviews.
+
+## Best Practices
+
+<Accordion title="Preparing Documents for Upload">
+For best AI analysis results:
+
+- Use searchable PDFs (not scanned images)
+- Include complete financial statements when available
+- Ensure text is clear and well-formatted
+- Include relevant appendices and supporting documents
+- Combine related documents into a single PDF when appropriate
+</Accordion>
+
+<Accordion title="Naming Conventions">
+Use clear, consistent assessment names:
+
+- Include organization name
+- Add time period or fiscal year
+- Reference project or initiative if applicable
+- Example: "[Company Name] - [Project] - [Quarter/Year]"
+</Accordion>
+
+<Accordion title="Regular Reviews">
+- Check draft assessments weekly to prevent stale data
+- Review completed assessments quarterly
+- Update assessments when business conditions change significantly
+- Archive outdated assessments to keep dashboard clean
+</Accordion>
+
+## Troubleshooting
+
+<AccordionGroup>
+  <Accordion title="Upload Failed or Stalled">
+    - Check your internet connection
+    - Verify PDF is under 25 MB
+    - Try compressing the PDF if it's too large
+    - Ensure the file is a valid PDF (not corrupted)
+    - Clear browser cache and try again
+  </Accordion>
+
+  <Accordion title="Analysis Taking Too Long">
+    - Normal processing: 3-8 minutes
+    - Large documents may take up to 15 minutes
+    - Check assessment status on dashboard for updates
+    - If stuck for >20 minutes, contact support
+    - You can safely close the browser - analysis continues
+  </Accordion>
+
+  <Accordion title="Can't Find My Draft">
+    - Check the status filter on dashboard
+    - Use the search bar to find by name or company
+    - Drafts appear at the top of the assessment list
+    - Verify you're logged in with the correct account
+  </Accordion>
+</AccordionGroup>
+
+## Next Steps
+
+Once your assessment completes:
+
+- [View risk scores and understand results →](/guides/interpreting-results)
+- [Download comprehensive reports →](/user-guides/reports)
+- [Share findings with stakeholders →](/user-guides/collaboration)

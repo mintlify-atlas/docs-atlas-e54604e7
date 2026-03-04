@@ -1,0 +1,159 @@
+---
+title: 'Login'
+api: 'POST /api/auth/login'
+description: 'Authenticates a user with email and password'
+---
+
+Authenticates a user with email and password. Returns Cognito access/id/refresh tokens on success, or a `NEW_PASSWORD_REQUIRED` challenge on first login when an admin has created the account with a temporary password.
+
+## Authentication
+
+This is a public endpoint that does not require authentication.
+
+## Rate Limiting
+
+This endpoint is rate-limited to **5 requests per minute** per IP address.
+
+## Request Body
+
+<ParamField body="email" type="string" required>
+  User email address (case-insensitive, will be lowercased automatically)
+  
+  Must be a valid email format.
+  
+  **Example:** `user@example.com`
+</ParamField>
+
+<ParamField body="password" type="string" required>
+  User password
+  
+  Must be at least 8 characters long.
+  
+  **Example:** `MyP@ssw0rd!`
+</ParamField>
+
+## Request Example
+
+```bash
+curl -X POST https://api.example.com/api/auth/login \
+  -H "Content-Type: application/json" \
+  -d '{
+    "email": "user@example.com",
+    "password": "MyP@ssw0rd!"
+  }'
+```
+
+## Response
+
+### Success Response (200 OK)
+
+The response varies depending on whether this is a first-time login:
+
+#### Standard Login Success
+
+<ResponseField name="accessToken" type="string">
+  Cognito JWT access token used for API authentication
+  
+  Pass this token in the `Authorization: Bearer <token>` header for authenticated requests.
+</ResponseField>
+
+<ResponseField name="refreshToken" type="string">
+  Cognito refresh token used to obtain new access tokens
+  
+  Use this with the `/api/auth/refresh-token` endpoint when the access token expires.
+</ResponseField>
+
+<ResponseField name="expiresIn" type="number">
+  Token expiration time in seconds
+  
+  Typically 3600 (1 hour).
+</ResponseField>
+
+<ResponseField name="requiresPasswordChange" type="boolean">
+  Indicates whether a password change is required
+  
+  Will be `false` for standard login success.
+</ResponseField>
+
+```json
+{
+  "accessToken": "eyJraWQiOiJxYz...",
+  "refreshToken": "eyJjdHkiOiJKV1QiLCJlbmMiOiJBMjU2R0NNIiwiYWxnIjoiUlNBLU9BRVAifQ...",
+  "expiresIn": 3600,
+  "requiresPasswordChange": false
+}
+```
+
+#### First-Time Login (Password Change Required)
+
+When an admin creates a user account with a temporary password, the first login returns a challenge:
+
+<ResponseField name="requiresPasswordChange" type="boolean">
+  Set to `true` to indicate password change is required
+</ResponseField>
+
+<ResponseField name="session" type="string">
+  Session token for completing the password change challenge
+  
+  Must be provided to the `/api/auth/complete-password-change` endpoint.
+</ResponseField>
+
+<ResponseField name="username" type="string">
+  Username (email) of the account
+</ResponseField>
+
+```json
+{
+  "requiresPasswordChange": true,
+  "session": "AYABeD...",
+  "username": "user@example.com"
+}
+```
+
+## Error Responses
+
+<ResponseField name="400 Bad Request">
+  **Validation error** — Invalid email format or password too short
+  
+  ```json
+  {
+    "statusCode": 400,
+    "message": ["email must be an email", "password must be longer than or equal to 8 characters"],
+    "error": "Bad Request"
+  }
+  ```
+</ResponseField>
+
+<ResponseField name="401 Unauthorized">
+  **Invalid credentials** — Email or password is incorrect
+  
+  The response is intentionally generic to prevent user enumeration attacks.
+  
+  ```json
+  {
+    "statusCode": 401,
+    "message": "Invalid credentials",
+    "error": "Unauthorized"
+  }
+  ```
+</ResponseField>
+
+<ResponseField name="429 Too Many Requests">
+  **Rate limit exceeded** — More than 5 requests in 1 minute
+  
+  ```json
+  {
+    "statusCode": 429,
+    "message": "Too many requests",
+    "error": "Too Many Requests"
+  }
+  ```
+</ResponseField>
+
+## Notes
+
+- Email addresses are automatically lowercased and trimmed for consistency
+- The endpoint returns generic error messages on authentication failure to prevent user enumeration
+- Access tokens are JWTs that expire after 1 hour (3600 seconds)
+- Refresh tokens are long-lived and can be used to obtain new access tokens without re-entering credentials
+- On first login with a temporary password, you must complete the password change flow using `/api/auth/complete-password-change`

@@ -1,0 +1,255 @@
+---
+title: 'List Prompts'
+api: 'GET /api/admin/prompts/list'
+---
+
+Returns a paginated list of AI prompts with optional filtering by section, route, tag, search term, and active status.
+
+## Authentication
+
+Requires JWT Bearer token (Cognito) with **admin role**.
+
+## Query Parameters
+
+<ParamField query="section" type="string">
+  Filter by agent pipeline section
+  
+  **Values:** `parser`, `gap_detector`, `risk_analysis`, `report_generation`
+  
+  **Example:** `gap_detector`
+</ParamField>
+
+<ParamField query="route" type="string">
+  Filter by associated frontend route
+  
+  **Example:** `/assessments/:id/gap-detector`
+</ParamField>
+
+<ParamField query="tag" type="string">
+  Filter by a specific tag
+  
+  **Example:** `production`
+</ParamField>
+
+<ParamField query="search" type="string">
+  Full-text search across prompt name, system prompt, and user prompt template
+  
+  **Example:** `market risk`
+</ParamField>
+
+<ParamField query="isActive" type="boolean">
+  Filter by active status
+  
+  - `true` — active prompts only
+  - `false` — inactive prompts only
+  - omit — all prompts
+</ParamField>
+
+<ParamField query="page" type="number" default="1">
+  Page number (1-indexed)
+  
+  **Minimum:** 1
+  
+  **Example:** `2`
+</ParamField>
+
+<ParamField query="limit" type="number" default="20">
+  Number of results per page
+  
+  **Minimum:** 1  
+  **Maximum:** 100  
+  **Default:** 20
+</ParamField>
+
+## Response
+
+<ResponseField name="data" type="object">
+  Paginated prompt list container
+  
+  <ResponseField name="data.prompts" type="array">
+    Array of prompt objects
+    
+    <ResponseField name="prompts[].id" type="string">
+      Prompt UUID
+    </ResponseField>
+    
+    <ResponseField name="prompts[].name" type="string">
+      Human-readable prompt name (max 200 characters)
+      
+      **Example:** `Gap Detection — Market Risk v2`
+    </ResponseField>
+    
+    <ResponseField name="prompts[].section" type="string">
+      Agent pipeline section
+      
+      **Values:** `parser`, `gap_detector`, `risk_analysis`, `report_generation`
+    </ResponseField>
+    
+    <ResponseField name="prompts[].subSection" type="string" nullable>
+      Optional sub-section grouping (max 100 characters)
+      
+      **Example:** `Market Risk`
+    </ResponseField>
+    
+    <ResponseField name="prompts[].route" type="string" nullable>
+      Frontend route that uses this prompt
+      
+      **Example:** `/assessments/:id/gap-detector`
+    </ResponseField>
+    
+    <ResponseField name="prompts[].categories" type="array">
+      Risk category names this prompt applies to
+      
+      **Example:** `["Market Risk", "Credit Risk"]`
+    </ResponseField>
+    
+    <ResponseField name="prompts[].tags" type="array">
+      Free-form tags for filtering and organization
+      
+      **Example:** `["v2", "production", "reviewed"]`
+    </ResponseField>
+    
+    <ResponseField name="prompts[].version" type="number">
+      Current version number (auto-incremented on update)
+    </ResponseField>
+    
+    <ResponseField name="prompts[].isActive" type="boolean">
+      Whether this prompt is active and used by Bedrock agents
+      
+      Only one prompt per section should be active at a time.
+    </ResponseField>
+    
+    <ResponseField name="prompts[].systemPrompt" type="string">
+      System-level prompt establishing persona, task, and constraints
+    </ResponseField>
+    
+    <ResponseField name="prompts[].userPromptTemplate" type="string">
+      User-turn prompt template with variable substitution support
+      
+      **Variables:** `{{category_1}}`, `{{category_2}}`, `{{categories}}`
+    </ResponseField>
+    
+    <ResponseField name="prompts[].tone" type="string" nullable>
+      Tone and style instructions (max 500 characters)
+      
+      **Example:** `Professional, analytical, concise. Use bullet points.`
+    </ResponseField>
+    
+    <ResponseField name="prompts[].outputFormat" type="string" nullable>
+      Output format instructions (max 5000 characters)
+      
+      **Example:** `Return JSON with keys: gaps, severity, recommendations`
+    </ResponseField>
+    
+    <ResponseField name="prompts[].fewShot" type="array" nullable>
+      Few-shot examples for model guidance
+      
+      Each example has:
+      - `input` (string): Example user input
+      - `output` (string): Expected model output
+    </ResponseField>
+    
+    <ResponseField name="prompts[].context" type="object" nullable>
+      Additional context configuration
+      
+      - `persona` (string): Persona definition
+      - `sources` (array): Reference sources
+      - `constraints` (string): Operational constraints
+      - `guardrails` (string): Safety guardrails
+    </ResponseField>
+    
+    <ResponseField name="prompts[].commentsCount" type="number">
+      Number of comments on this prompt (denormalized for performance)
+    </ResponseField>
+    
+    <ResponseField name="prompts[].createdAt" type="string">
+      ISO 8601 timestamp of creation
+    </ResponseField>
+    
+    <ResponseField name="prompts[].updatedAt" type="string">
+      ISO 8601 timestamp of last update
+    </ResponseField>
+  </ResponseField>
+  
+  <ResponseField name="data.total" type="number">
+    Total number of prompts matching the filters
+  </ResponseField>
+  
+  <ResponseField name="data.page" type="number">
+    Current page number (1-indexed)
+  </ResponseField>
+  
+  <ResponseField name="data.limit" type="number">
+    Number of results per page
+  </ResponseField>
+  
+  <ResponseField name="data.totalPages" type="number">
+    Total number of pages
+  </ResponseField>
+</ResponseField>
+
+## Example Request
+
+```bash
+curl -X GET "https://api.example.com/api/admin/prompts/list?section=gap_detector&isActive=true&page=1&limit=10" \
+  -H "Authorization: Bearer YOUR_JWT_TOKEN"
+```
+
+## Example Response
+
+```json
+{
+  "data": {
+    "prompts": [
+      {
+        "id": "550e8400-e29b-41d4-a716-446655440000",
+        "name": "Gap Detection — Market Risk v2",
+        "section": "gap_detector",
+        "subSection": "Market Risk",
+        "route": "/assessments/:id/gap-detector",
+        "categories": ["Market Risk"],
+        "tags": ["v2", "production", "reviewed"],
+        "version": 2,
+        "isActive": true,
+        "systemPrompt": "You are an expert agricultural risk analyst specializing in CGIAR research programmes. Analyze the provided business plan document and identify gaps in the risk assessment across the specified categories.",
+        "userPromptTemplate": "Given the following business plan section:\n\n{{document_excerpt}}\n\nIdentify gaps in risk coverage for the following categories: {{categories}}",
+        "tone": "Professional, analytical, concise. Use bullet points for lists. Avoid jargon.",
+        "outputFormat": "Return a JSON object with keys: 'gaps' (array of strings), 'severity' (low|medium|high), 'recommendations' (array of strings)",
+        "fewShot": [
+          {
+            "input": "What are the main market risks for smallholder farmers?",
+            "output": "The main market risks include price volatility, lack of market access, and limited contract farming opportunities."
+          }
+        ],
+        "context": {
+          "persona": "You are an expert agricultural risk analyst specializing in CGIAR research programmes.",
+          "sources": ["CGIAR Research Programs", "FAO Risk Framework"],
+          "constraints": "Respond only based on the provided document. Do not speculate beyond the evidence.",
+          "guardrails": "Do not provide specific investment advice. Do not name individual companies."
+        },
+        "commentsCount": 3,
+        "createdAt": "2026-02-20T10:00:00.000Z",
+        "updatedAt": "2026-03-01T14:30:00.000Z"
+      }
+    ],
+    "total": 1,
+    "page": 1,
+    "limit": 10,
+    "totalPages": 1
+  }
+}
+```
+
+## Error Responses
+
+<ResponseField name="401" type="error">
+  Missing or invalid Bearer token
+</ResponseField>
+
+<ResponseField name="403" type="error">
+  Forbidden — admin role required
+</ResponseField>
+
+## Source Code
+
+Implementation: `packages/api/src/prompts/prompts.controller.ts:53`

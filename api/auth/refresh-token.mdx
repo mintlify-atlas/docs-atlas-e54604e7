@@ -1,0 +1,105 @@
+---
+title: 'Refresh Token'
+api: 'POST /api/auth/refresh-token'
+description: 'Exchanges a refresh token for new access tokens'
+---
+
+Exchanges a Cognito refresh token for a new access token and ID token. Use this endpoint to maintain an authenticated session without requiring the user to log in again.
+
+## Authentication
+
+This is a public endpoint that does not require authentication. However, you must provide a valid refresh token obtained from a previous login.
+
+## Rate Limiting
+
+This endpoint is rate-limited to **5 requests per minute** per IP address.
+
+## Request Body
+
+<ParamField body="refreshToken" type="string" required>
+  Cognito refresh token obtained from a previous login response
+  
+  This is the long-lived token returned by `/api/auth/login`.
+  
+  **Example:** `eyJjdHkiOiJKV1QiLCJlbmMiOiJBMjU2R0NNIiwiYWxnIjoiUlNBLU9BRVAifQ...`
+</ParamField>
+
+## Request Example
+
+```bash
+curl -X POST https://api.example.com/api/auth/refresh-token \
+  -H "Content-Type: application/json" \
+  -d '{
+    "refreshToken": "eyJjdHkiOiJKV1QiLCJlbmMiOiJBMjU2R0NNIiwiYWxnIjoiUlNBLU9BRVAifQ..."
+  }'
+```
+
+## Response
+
+### Success Response (200 OK)
+
+<ResponseField name="accessToken" type="string">
+  New Cognito JWT access token
+  
+  Use this token in the `Authorization: Bearer <token>` header for authenticated requests.
+</ResponseField>
+
+<ResponseField name="refreshToken" type="string">
+  The same refresh token that was provided in the request
+  
+  Cognito does not issue a new refresh token on refresh, so the original token is returned.
+</ResponseField>
+
+<ResponseField name="expiresIn" type="number">
+  Token expiration time in seconds
+  
+  Typically 3600 (1 hour).
+</ResponseField>
+
+<ResponseField name="requiresPasswordChange" type="boolean">
+  Always `false` for refresh token responses
+</ResponseField>
+
+```json
+{
+  "accessToken": "eyJraWQiOiJxYz...",
+  "refreshToken": "eyJjdHkiOiJKV1QiLCJlbmMiOiJBMjU2R0NNIiwiYWxnIjoiUlNBLU9BRVAifQ...",
+  "expiresIn": 3600,
+  "requiresPasswordChange": false
+}
+```
+
+## Error Responses
+
+<ResponseField name="401 Unauthorized">
+  **Invalid or expired refresh token**
+  
+  The refresh token is malformed, expired, or has been revoked.
+  
+  ```json
+  {
+    "statusCode": 401,
+    "message": "Invalid or expired refresh token",
+    "error": "Unauthorized"
+  }
+  ```
+</ResponseField>
+
+<ResponseField name="429 Too Many Requests">
+  **Rate limit exceeded** — More than 5 requests in 1 minute
+  
+  ```json
+  {
+    "statusCode": 429,
+    "message": "Too many requests",
+    "error": "Too Many Requests"
+  }
+  ```
+</ResponseField>
+
+## Notes
+
+- Refresh tokens are long-lived and remain valid until explicitly revoked
+- Cognito does not rotate refresh tokens automatically—the same refresh token can be used multiple times
+- Access tokens expire after 1 hour, so refresh them before they expire to maintain a seamless user experience
+- If the refresh token is expired or invalid, the user must log in again using `/api/auth/login`

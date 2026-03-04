@@ -1,0 +1,377 @@
+---
+title: 'Document operations'
+---
+
+Upload documents, trigger parsing, and manage other assessment operations.
+
+## Request upload URL
+
+<CodeGroup>
+
+```bash cURL
+curl -X POST https://api.example.com/api/assessments/550e8400-e29b-41d4-a716-446655440000/documents \
+  -H "Authorization: Bearer YOUR_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "fileName": "financial-statements.pdf",
+    "mimeType": "application/pdf",
+    "fileSize": 2457600
+  }'
+```
+
+```javascript JavaScript
+const assessmentId = '550e8400-e29b-41d4-a716-446655440000';
+
+const response = await fetch(
+  `https://api.example.com/api/assessments/${assessmentId}/documents`,
+  {
+    method: 'POST',
+    headers: {
+      'Authorization': 'Bearer YOUR_TOKEN',
+      'Content-Type': 'application/json'
+    },
+    body: JSON.stringify({
+      fileName: 'financial-statements.pdf',
+      mimeType: 'application/pdf',
+      fileSize: 2457600
+    })
+  }
+);
+
+const { presignedUrl, documentId } = await response.json();
+```
+
+</CodeGroup>
+
+### Endpoint
+
+`POST /api/assessments/:id/documents`
+
+### Path parameters
+
+<ParamField path="id" type="string" required>
+  Assessment ID (UUID).
+</ParamField>
+
+### Request body
+
+<ParamField body="fileName" type="string" required>
+  Name of the file to upload.
+  
+  Maximum length: 255 characters.
+</ParamField>
+
+<ParamField body="mimeType" type="string" required>
+  MIME type of the file.
+  
+  Currently only `application/pdf` is supported. Maximum length: 50 characters.
+</ParamField>
+
+<ParamField body="fileSize" type="number" required>
+  File size in bytes.
+  
+  Maximum: 26,214,400 bytes (25 MB).
+</ParamField>
+
+### Response
+
+<ResponseField name="presignedUrl" type="string">
+  Pre-signed S3 URL for uploading the file. Valid for 15 minutes.
+</ResponseField>
+
+<ResponseField name="documentId" type="string">
+  Unique document identifier (UUID). Use this to trigger parsing after upload.
+</ResponseField>
+
+### Upload workflow
+
+<Steps>
+  <Step title="Request upload URL">
+    POST to `/api/assessments/:id/documents` with file metadata.
+  </Step>
+  
+  <Step title="Upload file to S3">
+    PUT the file to the `presignedUrl` using the exact `mimeType` from your request.
+    
+    ```bash
+    curl -X PUT "$PRESIGNED_URL" \
+      -H "Content-Type: application/pdf" \
+      --data-binary @financial-statements.pdf
+    ```
+  </Step>
+  
+  <Step title="Trigger parsing">
+    POST to `/api/assessments/:id/documents/:documentId/parse` to start AI document analysis.
+  </Step>
+</Steps>
+
+<Warning>
+  The presigned URL expires after 15 minutes. If upload fails, request a new URL.
+</Warning>
+
+---
+
+## Trigger document parsing
+
+<CodeGroup>
+
+```bash cURL
+curl -X POST https://api.example.com/api/assessments/550e8400-e29b-41d4-a716-446655440000/documents/abc123/parse \
+  -H "Authorization: Bearer YOUR_TOKEN"
+```
+
+```javascript JavaScript
+const assessmentId = '550e8400-e29b-41d4-a716-446655440000';
+const documentId = 'abc123';
+
+const response = await fetch(
+  `https://api.example.com/api/assessments/${assessmentId}/documents/${documentId}/parse`,
+  {
+    method: 'POST',
+    headers: { 'Authorization': 'Bearer YOUR_TOKEN' }
+  }
+);
+
+const jobId = await response.json();
+
+// Poll job status
+const pollJob = async (jobId) => {
+  const jobResponse = await fetch(
+    `https://api.example.com/api/jobs/${jobId}`,
+    { headers: { 'Authorization': 'Bearer YOUR_TOKEN' } }
+  );
+  const job = await jobResponse.json();
+  
+  if (job.status === 'COMPLETED') {
+    console.log('Parsing complete:', job.result);
+  } else if (job.status === 'FAILED') {
+    console.error('Parsing failed:', job.error);
+  } else {
+    // Still processing, poll again
+    setTimeout(() => pollJob(jobId), 2000);
+  }
+};
+
+pollJob(jobId);
+```
+
+</CodeGroup>
+
+### Endpoint
+
+`POST /api/assessments/:id/documents/:documentId/parse`
+
+Starts an asynchronous job to parse the uploaded document using AWS Bedrock AI models.
+
+### Path parameters
+
+<ParamField path="id" type="string" required>
+  Assessment ID (UUID).
+</ParamField>
+
+<ParamField path="documentId" type="string" required>
+  Document ID returned from the upload URL request.
+</ParamField>
+
+### Response
+
+Returns a job ID (string) to poll for completion status.
+
+```json
+"job-uuid-here"
+```
+
+### Job polling
+
+Use `GET /api/jobs/:id` to check the parsing status:
+
+- `PENDING` - Job is queued
+- `PROCESSING` - AI is analyzing the document
+- `COMPLETED` - Parsing finished successfully
+- `FAILED` - Parsing failed (check `error` field)
+
+Poll every 2-5 seconds until the job reaches a terminal state.
+
+<Info>
+  When parsing starts, the assessment status automatically changes to `ANALYZING`.
+</Info>
+
+---
+
+## Add comment
+
+<CodeGroup>
+
+```bash cURL
+curl -X POST https://api.example.com/api/assessments/550e8400-e29b-41d4-a716-446655440000/comments \
+  -H "Authorization: Bearer YOUR_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "content": "Reviewed financial statements - revenue projections look strong."
+  }'
+```
+
+```javascript JavaScript
+const assessmentId = '550e8400-e29b-41d4-a716-446655440000';
+
+const response = await fetch(
+  `https://api.example.com/api/assessments/${assessmentId}/comments`,
+  {
+    method: 'POST',
+    headers: {
+      'Authorization': 'Bearer YOUR_TOKEN',
+      'Content-Type': 'application/json'
+    },
+    body: JSON.stringify({
+      content: 'Reviewed financial statements - revenue projections look strong.'
+    })
+  }
+);
+
+const comment = await response.json();
+```
+
+</CodeGroup>
+
+### Endpoint
+
+`POST /api/assessments/:id/comments`
+
+### Path parameters
+
+<ParamField path="id" type="string" required>
+  Assessment ID (UUID).
+</ParamField>
+
+### Request body
+
+<ParamField body="content" type="string" required>
+  Comment text.
+  
+  Maximum length: 2000 characters.
+</ParamField>
+
+### Response
+
+<ResponseField name="id" type="string">
+  Comment ID (UUID).
+</ResponseField>
+
+<ResponseField name="assessmentId" type="string">
+  Assessment ID this comment belongs to.
+</ResponseField>
+
+<ResponseField name="userId" type="string">
+  ID of the user who created the comment.
+</ResponseField>
+
+<ResponseField name="content" type="string">
+  Comment text.
+</ResponseField>
+
+<ResponseField name="createdAt" type="string">
+  ISO 8601 timestamp of creation.
+</ResponseField>
+
+---
+
+## Get comments
+
+<CodeGroup>
+
+```bash cURL
+curl -X GET https://api.example.com/api/assessments/550e8400-e29b-41d4-a716-446655440000/comments \
+  -H "Authorization: Bearer YOUR_TOKEN"
+```
+
+```javascript JavaScript
+const assessmentId = '550e8400-e29b-41d4-a716-446655440000';
+
+const response = await fetch(
+  `https://api.example.com/api/assessments/${assessmentId}/comments`,
+  {
+    headers: { 'Authorization': 'Bearer YOUR_TOKEN' }
+  }
+);
+
+const comments = await response.json();
+```
+
+</CodeGroup>
+
+### Endpoint
+
+`GET /api/assessments/:id/comments`
+
+Retrieve all comments for an assessment, ordered chronologically.
+
+### Path parameters
+
+<ParamField path="id" type="string" required>
+  Assessment ID (UUID).
+</ParamField>
+
+### Response
+
+Returns an array of comment objects with user information.
+
+<ResponseField name="comments" type="array">
+  <Expandable title="Comment properties">
+    <ResponseField name="id" type="string">
+      Comment ID (UUID).
+    </ResponseField>
+
+    <ResponseField name="assessmentId" type="string">
+      Assessment ID.
+    </ResponseField>
+
+    <ResponseField name="userId" type="string">
+      Comment author ID.
+    </ResponseField>
+
+    <ResponseField name="content" type="string">
+      Comment text.
+    </ResponseField>
+
+    <ResponseField name="createdAt" type="string">
+      ISO 8601 creation timestamp.
+    </ResponseField>
+
+    <ResponseField name="user" type="object">
+      User information.
+      
+      <Expandable title="User properties">
+        <ResponseField name="email" type="string">
+          Author's email address.
+        </ResponseField>
+      </Expandable>
+    </ResponseField>
+  </Expandable>
+</ResponseField>
+
+### Example response
+
+```json
+[
+  {
+    "id": "comment-uuid-1",
+    "assessmentId": "550e8400-e29b-41d4-a716-446655440000",
+    "userId": "auth0|123456789",
+    "content": "Reviewed financial statements - revenue projections look strong.",
+    "createdAt": "2026-03-04T12:00:00.000Z",
+    "user": {
+      "email": "analyst@example.com"
+    }
+  },
+  {
+    "id": "comment-uuid-2",
+    "assessmentId": "550e8400-e29b-41d4-a716-446655440000",
+    "userId": "auth0|987654321",
+    "content": "Flagged climate risks for further investigation.",
+    "createdAt": "2026-03-04T14:30:00.000Z",
+    "user": {
+      "email": "reviewer@example.com"
+    }
+  }
+]
+```

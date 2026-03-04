@@ -1,0 +1,222 @@
+---
+title: Financial Risk
+description: Assessment of financial health, sustainability, revenue stability, cost management, and capital structure
+---
+
+Financial Risk evaluates the monetary health and sustainability of the agricultural SME. This category examines revenue streams, cost structures, creditworthiness, liquidity, and capital adequacy to determine the business's ability to meet financial obligations and sustain operations.
+
+## Category Overview
+
+**Risk Category:** `FINANCIAL`  
+**Subcategories:** 5  
+**Weight:** Equal (1/7 of overall risk score)
+
+### Scoring Summary
+
+The Financial Risk score is calculated as the average of 5 subcategory scores:
+
+```
+Financial Risk Score = avg(
+  Revenue Risk,
+  Cost Structure Risk,
+  Credit Risk,
+  Liquidity Risk,
+  Capital Structure Risk
+)
+```
+
+## 5 Subcategories
+
+### 1. Revenue Risk
+
+**Indicator:** Revenue concentration, diversification, and stability
+
+**What drives this score:**
+- **Revenue Concentration**: Dependency on single customer, crop, or market
+- **Revenue Streams**: Number and diversity of income sources
+- **Historical Volatility**: Fluctuations in revenue over past 3 years
+- **Seasonal Patterns**: Exposure to seasonal revenue drops
+- **Contract Security**: Percentage of revenue from secured contracts vs. spot sales
+
+**Scoring Criteria:**
+
+| Risk Level | Score | Criteria |
+|------------|-------|----------|
+| **LOW** | 0-30 | • 3+ diversified revenue streams<br/>• No customer >30% of revenue<br/>• Less than 15% revenue volatility YoY<br/>• 50%+ revenue from long-term contracts |
+| **MODERATE** | 31-60 | • 2-3 revenue streams<br/>• Largest customer 30-50% of revenue<br/>• 15-30% revenue volatility<br/>• 25-50% contracted revenue |
+| **HIGH** | 61-80 | • 1-2 revenue streams<br/>• Single customer >50% of revenue<br/>• 30-50% revenue volatility<br/>• Less than 25% contracted revenue |
+| **CRITICAL** | 81-100 | • Single revenue source<br/>• Monopsony (one buyer)<br/>• >50% revenue volatility or declining trend<br/>• No contracted revenue |
+
+**Evidence Required:**
+- Revenue by customer/product for past 2-3 years
+- Customer contracts or offtake agreements
+- Sales forecasts and historical actuals
+
+---
+
+### 2. Cost Structure Risk
+
+**Indicator:** Cost volatility, input price exposure, and operational efficiency
+
+**What drives this score:**
+- **Input Price Volatility**: Exposure to fluctuating prices (seeds, fertilizer, fuel)
+- **Fixed vs. Variable Costs**: Ratio of fixed to variable costs
+- **Cost Management**: Evidence of cost control measures
+- **Supplier Concentration**: Dependency on single suppliers
+- **Operating Margin Trends**: Gross and net margin trajectories
+
+**Scoring Criteria:**
+
+| Risk Level | Score | Criteria |
+|------------|-------|----------|
+| **LOW** | 0-30 | • Input costs hedged or contracted<br/>• Multiple supplier options<br/>• Stable or improving margins (>20% gross)<br/>• Low fixed cost burden (less than 40% of total) |
+| **MODERATE** | 31-60 | • Some input price exposure<br/>• 2-3 key suppliers<br/>• Stable margins (10-20% gross)<br/>• Moderate fixed costs (40-60%) |
+| **HIGH** | 61-80 | • High exposure to commodity price swings<br/>• 1-2 suppliers for critical inputs<br/>• Declining margins (5-10% gross)<br/>• High fixed costs (>60%) |
+| **CRITICAL** | 81-100 | • Unhedged exposure to volatile inputs<br/>• Single-source dependency<br/>• Negative or near-zero margins<br/>• Fixed costs exceed revenue |
+
+**Evidence Required:**
+- Cost breakdown by category (COGS, fixed, variable)
+- Supplier contracts and pricing terms
+- P&L statements for 2-3 years
+
+---
+
+### 3. Credit Risk
+
+**Indicator:** Debt levels, repayment capacity, and credit history
+
+**What drives this score:**
+- **Debt-to-Equity Ratio**: Leverage level
+- **Debt Service Coverage Ratio (DSCR)**: Ability to service debt from operating income
+- **Credit History**: Past defaults, late payments, or restructurings
+- **Access to Credit**: Availability of credit lines or financing options
+- **Collateral Coverage**: Asset backing for outstanding debt
+
+**Scoring Criteria:**
+
+| Risk Level | Score | Criteria |
+|------------|-------|----------|
+| **LOW** | 0-30 | • Debt-to-Equity less than 1.0<br/>• DSCR >1.5<br/>• Clean credit history<br/>• Multiple lender relationships<br/>• Adequate collateral (>150% coverage) |
+| **MODERATE** | 31-60 | • Debt-to-Equity 1.0-2.0<br/>• DSCR 1.2-1.5<br/>• Occasional late payments<br/>• 1-2 active lenders<br/>• Collateral 100-150% coverage |
+| **HIGH** | 61-80 | • Debt-to-Equity >2.0<br/>• DSCR 1.0-1.2<br/>• Previous defaults or restructuring<br/>• Limited credit access<br/>• Collateral less than 100% coverage |
+| **CRITICAL** | 81-100 | • Debt-to-Equity >3.0 or negative equity<br/>• DSCR less than 1.0 (can't service debt)<br/>• Current default or bankruptcy<br/>• No access to formal credit<br/>• Unsecured debt |
+
+**Evidence Required:**
+- Balance sheet with debt schedule
+- Cash flow statement
+- Credit reports or lender references
+- Loan agreements and repayment history
+
+---
+
+### 4. Liquidity Risk
+
+**Indicator:** Short-term cash availability and working capital adequacy
+
+**What drives this score:**
+- **Current Ratio**: Current assets / current liabilities
+- **Quick Ratio**: (Cash + receivables) / current liabilities
+- **Cash Conversion Cycle**: Days from cash outlay to cash collection
+- **Cash Reserves**: Months of operating expenses covered by cash
+- **Seasonal Cash Flow**: Ability to bridge lean periods
+
+**Scoring Criteria:**
+
+| Risk Level | Score | Criteria |
+|------------|-------|----------|
+| **LOW** | 0-30 | • Current Ratio >2.0<br/>• Quick Ratio >1.0<br/>• Cash reserves >3 months opex<br/>• Cash conversion cycle less than 60 days<br/>• Positive operating cash flow |
+| **MODERATE** | 31-60 | • Current Ratio 1.2-2.0<br/>• Quick Ratio 0.7-1.0<br/>• Cash reserves 1-3 months opex<br/>• Cash conversion cycle 60-90 days<br/>• Breakeven operating cash flow |
+| **HIGH** | 61-80 | • Current Ratio 0.8-1.2<br/>• Quick Ratio 0.5-0.7<br/>• Cash reserves less than 1 month opex<br/>• Cash conversion cycle >90 days<br/>• Negative operating cash flow |
+| **CRITICAL** | 81-100 | • Current Ratio less than 0.8<br/>• Quick Ratio less than 0.5<br/>• No cash reserves<br/>• Unable to meet payroll/supplier obligations<br/>• Severe cash flow crisis |
+
+**Evidence Required:**
+- Balance sheet with current assets/liabilities
+- Cash flow statement (operating, investing, financing)
+- Accounts receivable and payable aging reports
+
+---
+
+### 5. Capital Structure Risk
+
+**Indicator:** Equity adequacy, capital efficiency, and funding sources
+
+**What drives this score:**
+- **Equity Base**: Owner's equity as % of total assets
+- **Return on Equity (ROE)**: Profitability relative to equity invested
+- **Return on Assets (ROA)**: Asset utilization efficiency
+- **Capital Sources**: Mix of equity, debt, grants, and retained earnings
+- **Reinvestment Rate**: Percentage of profits reinvested vs. withdrawn
+
+**Scoring Criteria:**
+
+| Risk Level | Score | Criteria |
+|------------|-------|----------|
+| **LOW** | 0-30 | • Equity >50% of total assets<br/>• ROE >15%, ROA >10%<br/>• Diversified capital sources<br/>• High reinvestment rate (>60% of profits)<br/>• Positive retained earnings |
+| **MODERATE** | 31-60 | • Equity 30-50% of assets<br/>• ROE 10-15%, ROA 5-10%<br/>• 2-3 capital sources<br/>• Moderate reinvestment (30-60%)<br/>• Small retained earnings |
+| **HIGH** | 61-80 | • Equity 10-30% of assets<br/>• ROE 5-10%, ROA less than 5%<br/>• Primarily debt-financed<br/>• Low reinvestment (less than 30%)<br/>• Accumulated losses less than 50% of equity |
+| **CRITICAL** | 81-100 | • Negative equity or less than 10% of assets<br/>• Negative ROE/ROA<br/>• Insolvent or near-insolvent<br/>• No reinvestment (survival mode)<br/>• Accumulated losses exceed equity |
+
+**Evidence Required:**
+- Balance sheet with equity breakdown
+- P&L with net income
+- Capital raising history (equity, loans, grants)
+- Dividend/withdrawal policy
+
+## Risk Mitigation Strategies
+
+Common recommendations for high Financial Risk:
+
+<AccordionGroup>
+  <Accordion title="Revenue Diversification" icon="chart-network">
+    - Develop new customer relationships to reduce concentration
+    - Expand product lines or value-added offerings
+    - Secure long-term offtake agreements
+    - Explore export markets or new geographies
+  </Accordion>
+
+  <Accordion title="Cost Optimization" icon="scissors">
+    - Negotiate volume discounts with suppliers
+    - Implement input price hedging strategies
+    - Invest in efficiency improvements (irrigation, mechanization)
+    - Reduce fixed cost burden through outsourcing
+  </Accordion>
+
+  <Accordion title="Debt Management" icon="file-contract">
+    - Refinance high-interest debt
+    - Extend repayment terms to match cash flow cycles
+    - Convert short-term to long-term debt
+    - Seek debt forgiveness or restructuring if in distress
+  </Accordion>
+
+  <Accordion title="Liquidity Improvement" icon="droplet">
+    - Accelerate receivables collection
+    - Negotiate extended payables terms
+    - Establish credit lines for seasonal gaps
+    - Build cash reserves during peak revenue periods
+  </Accordion>
+
+  <Accordion title="Capital Strengthening" icon="piggy-bank">
+    - Inject owner equity or attract new investors
+    - Retain profits instead of distributing
+    - Apply for grants or concessional financing
+    - Improve profitability to build retained earnings
+  </Accordion>
+</AccordionGroup>
+
+## Data Sources
+
+Financial Risk analysis typically draws from:
+
+- **Business Plan**: Projected P&L, balance sheet, cash flow
+- **Financial Statements**: Audited or management accounts for 2-3 years
+- **Bank Statements**: Actual cash flow patterns
+- **Supplier/Customer Contracts**: Revenue and cost commitments
+- **Credit Reports**: Third-party credit assessments
+- **Guided Interview**: Management explanations of financial trends
+
+## Related Documentation
+
+- [Risk Model Overview](/risk-model/overview) - Complete framework
+- [Operational Risk](/risk-model/operational) - Operational efficiency
+- [Market Risk](/risk-model/market) - Revenue drivers and market position
+- [Gap Detector](/features/gap-detector) - Identifying missing financial data
