@@ -1,0 +1,176 @@
+{
+  "projectType": "saas",
+  "projectName": "CGIAR Risk Intelligence Tool",
+  "projectDescription": "AI-powered platform for assessing agricultural SME risk profiles across 7 risk dimensions using multi-agent analysis",
+  "theme": "willow",
+  "primaryColor": "#16a34a",
+  "lightColor": "#22c55e",
+  "darkColor": "#15803d",
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "Documentation",
+        "groups": [
+          {
+            "group": "Get Started",
+            "pages": [
+              "introduction",
+              "quickstart",
+              "architecture"
+            ]
+          },
+          {
+            "group": "Core Features",
+            "pages": [
+              "features/assessments",
+              "features/risk-scoring",
+              "features/ai-analysis",
+              "features/report-generation"
+            ]
+          },
+          {
+            "group": "User Guides",
+            "pages": [
+              "guides/creating-assessments",
+              "guides/managing-prompts",
+              "guides/user-management",
+              "guides/interpreting-results"
+            ]
+          },
+          {
+            "group": "Risk Model",
+            "pages": [
+              "risk-model/overview",
+              "risk-model/financial",
+              "risk-model/climate-environmental",
+              "risk-model/behavioral",
+              "risk-model/operational",
+              "risk-model/market",
+              "risk-model/governance-legal",
+              "risk-model/technology-data"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "API Reference",
+        "groups": [
+          {
+            "group": "Authentication",
+            "pages": [
+              "api/auth/login",
+              "api/auth/refresh-token",
+              "api/auth/logout",
+              "api/auth/password-management"
+            ]
+          },
+          {
+            "group": "Assessments",
+            "pages": [
+              "api/assessments/create",
+              "api/assessments/list",
+              "api/assessments/get",
+              "api/assessments/update",
+              "api/assessments/delete",
+              "api/assessments/upload"
+            ]
+          },
+          {
+            "group": "Jobs",
+            "pages": [
+              "api/jobs/get-status",
+              "api/jobs/polling"
+            ]
+          },
+          {
+            "group": "Prompts",
+            "pages": [
+              "api/prompts/list",
+              "api/prompts/create",
+              "api/prompts/update",
+              "api/prompts/delete",
+              "api/prompts/versions"
+            ]
+          },
+          {
+            "group": "Admin",
+            "pages": [
+              "api/admin/users",
+              "api/admin/groups"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "Deployment",
+        "groups": [
+          {
+            "group": "Setup",
+            "pages": [
+              "deployment/prerequisites",
+              "deployment/local-development",
+              "deployment/environment-variables"
+            ]
+          },
+          {
+            "group": "AWS Infrastructure",
+            "pages": [
+              "deployment/infrastructure-overview",
+              "deployment/deploying-api",
+              "deployment/deploying-web",
+              "deployment/database-migrations"
+            ]
+          },
+          {
+            "group": "Operations",
+            "pages": [
+              "deployment/monitoring",
+              "deployment/troubleshooting"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "keyFeatures": [
+    "Multi-agent AI pipeline using AWS Bedrock for document analysis",
+    "7-dimensional risk scoring across financial, climate, behavioral, operational, market, governance, and technology domains",
+    "Automated document parsing from PDF/DOCX business plans",
+    "Gap detection and data completeness validation",
+    "PDF report generation with traffic-light risk indicators",
+    "Prompt management system with versioning and comments",
+    "Admin dashboard for user and prompt management",
+    "Asynchronous job processing with real-time status polling"
+  ],
+  "publicApiSurface": [
+    "POST /api/auth/login",
+    "POST /api/auth/refresh-token",
+    "POST /api/auth/logout",
+    "POST /api/auth/forgot-password",
+    "POST /api/auth/reset-password",
+    "POST /api/auth/change-password",
+    "GET /api/auth/me",
+    "POST /api/assessments",
+    "GET /api/assessments",
+    "GET /api/assessments/:id",
+    "PUT /api/assessments/:id",
+    "DELETE /api/assessments/:id",
+    "POST /api/assessments/:id/upload",
+    "POST /api/assessments/:id/parse",
+    "POST /api/assessments/:id/detect-gaps",
+    "POST /api/assessments/:id/score",
+    "POST /api/assessments/:id/generate-report",
+    "GET /api/jobs/:id",
+    "GET /api/prompts",
+    "POST /api/prompts",
+    "GET /api/prompts/:id",
+    "PUT /api/prompts/:id",
+    "DELETE /api/prompts/:id",
+    "GET /api/prompts/section/:section",
+    "GET /api/admin/users",
+    "POST /api/admin/users",
+    "GET /api/admin/users/:id",
+    "PUT /api/admin/users/:id",
+    "DELETE /api/admin/users/:id"
+  ]
+}
